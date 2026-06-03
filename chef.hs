@@ -121,3 +121,11 @@ participanteEstrella :: [Participante] -> Participante
 participanteEstrella participantes =
     foldl mejorParticipante (head participantes) (tail participantes) --foldl funcion=mejorParticipante, acumulador=head, lista=tail.
 
+armarComponente :: Int -> Componente
+armarComponente n = ("Ingrediente" ++show n, n)
+
+platinum :: Plato
+platinum = unPlato {
+    dificultad = 10 ,
+    componentes = map armarComponente [1..]
+}
